@@ -14,15 +14,15 @@ Your local IMDb Database.
 
 All datasets are imported from official IMDb sources. They are provided by imdb for local private personal and non-commercial use. For more details see [here](https://developer.imdb.com/non-commercial-datasets/).
 
-| Name                 | Comment                      | Source rows | .tsv.gz | .tsv    | indexed | Ingest |
-|----------------------|------------------------------|------------:|--------:|--------:|--------:|-------:|
-| title.basics.tsv     | All titles                   |        13 M | 220 MiB |   1 GiB | 2.2 GiB | 1m 20s |
-| name.basics.tsv      | All names of people          |        16 M | 300 MiB |   1 GiB | 2.5 GiB |     2m |
-| title.ratings.tsv    | All ratings of titles        |         2 M |   8 MiB |  30 MiB | 240 MiB |    40s |
-| title.episode.tsv    | Episode to season mappings   |        10 M |  50 MiB | 250 MiB | 1.4 GiB |     6m |
-| title.akas.tsv       | Alternative names for titles |        61 M | 500 MiB | 2.9 GiB | 8.7 GiB |    20m |
-| title.principals.tsv | People to title relations    |       103 M | 760 MiB | 4.3 GiB |  15 GiB |     1h |
-| **Total**            |                              |   **205 M** | **1.8 GiB** | **9.4 GiB** | **30 GiB** | **1h 30m** |
+| Name                 | Comment                      |  rows | .tsv.gz | .tsv    | indexed | Ingest |
+|----------------------|------------------------------|------:|--------:|--------:|--------:|-------:|
+| title.basics.tsv     | All titles                   |  13 M | 220 MiB |   1 GiB | 2.2 GiB | 1m 20s |
+| name.basics.tsv      | All names of people          |  16 M | 300 MiB |   1 GiB | 2.5 GiB |     2m |
+| title.ratings.tsv    | All ratings of titles        |   2 M |   8 MiB |  30 MiB | 240 MiB |    40s |
+| title.episode.tsv    | Episode to season mappings   |  10 M |  50 MiB | 250 MiB | 1.4 GiB |     6m |
+| title.akas.tsv       | Alternative names for titles |  61 M | 500 MiB | 2.9 GiB | 8.7 GiB |    20m |
+| title.principals.tsv | People to title relations    | 103 M | 760 MiB | 4.3 GiB |  15 GiB |     1h |
+| **Total**            |                              | **205 M** | **1.8 GiB** | **9.4 GiB** | **30 GiB** | **1h 30m** |
 
 - These values are from local testing on consumer grade NVMe drives, YMMV.
 - Ingest times include download, decompression, staging, index builds, and commit against an empty database.
