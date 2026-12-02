@@ -14,19 +14,20 @@ Your local IMDb Database.
 
 All datasets are imported from official IMDb sources. They are provided by imdb for local private personal and non-commercial use. For more details see [here](https://developer.imdb.com/non-commercial-datasets/).
 
-| Name                  | Comment                       | Rows  | .tsv.gz | .tsv   | indexed | Ingest  |
-|-----------------------|-------------------------------|-------|---------|--------|---------|---------|
-| title.basics.tsv      | All titles                    | 12 M  | 220 MB  | 1 GB   | 2 GB    | 1m 10s  |
-| name.basics.tsv       | All names of people           | 15 M  | 300 MB  | 1 GB   | 2.4 GB  | 1m 40s  |
-| title.ratings.tsv     | All ratings of titles         | 2 M   | 10 MB   | 30 MB  | 220 MB  | 30s     |
-| title.episode.tsv     | Episode to season mappings    | 10 M  | 50 MB   | 250 MB | 1.4 GB  | 5m      |
-| title.akas.tsv        | Alternative names for titles  | 55 M  | 500 MB  | 2.7 GB | 12.6 GB | 17m     |
-| title.principals.tsv  | People to title relations     | 98 M  | 750 MB  | 4.3 GB | 24 GB   | 1h      |
+| Name                 | Comment                      | Source rows | .tsv.gz | .tsv    | Table + indexes | Ingest |
+|----------------------|------------------------------|------------:|--------:|--------:|----------------:|-------:|
+| title.basics.tsv     | All titles                   |        13 M | 220 MiB |   1 GiB |         2.2 GiB | 1m 20s |
+| name.basics.tsv      | All names of people          |        16 M | 300 MiB |   1 GiB |         2.5 GiB |     2m |
+| title.ratings.tsv    | All ratings of titles        |         2 M |   8 MiB |  30 MiB |         240 MiB |    40s |
+| title.episode.tsv    | Episode to season mappings   |        10 M |  50 MiB | 250 MiB |         1.4 GiB |     6m |
+| title.akas.tsv       | Alternative names for titles |        61 M | 500 MiB | 2.9 GiB |         8.7 GiB |    20m |
+| title.principals.tsv | People to title relations    |       103 M | 760 MiB | 4.3 GiB |          15 GiB |     1h |
+| **Total**            |                              |    **205 M** | **1.8 GiB** | **9.4 GiB** |      **30 GiB** | **1h 30m** |
 
-- Ingest times are largely IO bound.
 - These values are from local testing on consumer grade NVMe drives, YMMV.
+- Ingest times include download, decompression, staging, index builds, and commit against an empty database.
 - Upserts, aka subsequent ingests, can in some cases be faster, depending on the diff size or slower if the merging is complicated by foreign keys.
-- During import until the vakuum task from Postgres hits, expect larger filesystem usage than described here.
+- During import, staging tables, temporary files, and PostgreSQL WAL add to filesystem usage.
 
 You don't have to import all datasets. 
 - Make sure the relations can be established, e.g. importing the `title.akas` dataset without the `title.basics` dataset would not make sense.
