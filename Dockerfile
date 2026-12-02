@@ -12,7 +12,7 @@ COPY frontend/vite.config.ts frontend/tailwind.config.ts /frontend/
 
 RUN npm run build
 
-FROM python:3.14.8-slim-trixie
+FROM python:3.14.10-slim-trixie
 
 ARG TARGETARCH
 ARG GIT_COMMIT=unknown

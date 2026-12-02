@@ -1,6 +1,6 @@
 -r backend/requirements.txt
 asyncpg-stubs==0.32.0
-ipython==9.18.1
+ipython==9.19.1
 pre-commit==4.7.0
 requirementscheck==0.1.1
 sqlalchemy2-stubs==0.0.2a38
