@@ -131,6 +131,10 @@ Also set the `TZ` env var to configure your zimezone if desired.
 E.g.:
 - "title.basics.tsv,title.ratings.tsv:0 3 * * MON,WED,FRI|all:0 3 * * SUN"
 
+### Clean Cache
+
+Configure cache cleanup with the env var `DATASET_TO_KEEP`. Set to a number greater than zero to audo cleanup cached files after ingest completes. 
+
 ## Local Development
 
 You can run Postgres in Docker and API locally:
